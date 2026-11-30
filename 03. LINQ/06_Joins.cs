@@ -98,6 +98,7 @@ class Program
 
 		// ---------------- II. GroupJoin ----------------
 
+		// Signature of group join: outer.GroupJoin(inner, outerKeySelector, innerKeySelector, (outerItem, innerGroup) => result)
 		var deptWithEmployees = departments.GroupJoin(employees,
 													  d => d.DepartmentId,
 													  e => e.DepartmentId,
@@ -116,6 +117,9 @@ class Program
 
 		// ---------------- III. LEFT JOIN (GroupJoin + DefaultIfEmpty) ----------------
 
+		// Signature of left join (classic way):
+		// outer.GroupJoin(inner, outerKeySelector, innerKeySelector, (outerItem, innerGroup) => innerGroup.DefaultIfEmpty().Select(...))
+		//      .SelectMany(x => x)
 		var leftJoin = departments.GroupJoin(employees,
 											 d => d.DepartmentId,
 											 e => e.DepartmentId,
@@ -139,6 +143,8 @@ class Program
 		// Marketing - No employee
 
 		// Same thing using the new LeftJoin method (.NET 10+)
+		// Signature of LeftJoin: outer.LeftJoin(inner, outerKeySelector, innerKeySelector, resultSelector)
+		//                        (innerItem is null when there is no match)
 		var leftJoinNew = departments.LeftJoin(employees,
 											   d => d.DepartmentId,
 											   e => e.DepartmentId,
@@ -147,6 +153,7 @@ class Program
 
 		// ---------------- IV. Self join (employee -> manager) ----------------
 
+		// Signature of self join: list.Join(sameList, outerKeySelector, innerKeySelector, resultSelector)
 		var withManager = employees.Join(employees,
 										 e => e.ManagerId,
 										 m => (int?)m.EmployeeId,
@@ -156,6 +163,9 @@ class Program
 		// (Karan and Sneha are missing, because they have no manager. Inner join drops them.)
 
 		// Left self join: everyone comes, and those with no manager get "No manager"
+		// Signature of left self join:
+		// list.GroupJoin(sameList, outerKeySelector, innerKeySelector, (outerItem, innerGroup) => innerGroup.DefaultIfEmpty().Select(...))
+		//     .SelectMany(x => x)
 		var withManagerLeft = employees.GroupJoin(employees,
 												  e => e.ManagerId,
 												  m => (int?)m.EmployeeId,
@@ -168,6 +178,9 @@ class Program
 		// ---------------- V. Joining multiple collections ----------------
 		// employee + their department + their manager
 
+		// Signature of multiple joins:
+		// outer.Join(inner1, outerKeySelector, inner1KeySelector, (outerItem, inner1Item) => new { outerItem, inner1Item })
+		//      .Join(inner2, x => x.someKey, inner2KeySelector, (x, inner2Item) => new { ..., inner2Item })
 		var report = employees.Join(departments, e => e.DepartmentId, d => d.DepartmentId, (e, d) => new { e, d })        // 1st join: employee + department
 							  .Join(employees, x => x.e.ManagerId, m => (int?)m.EmployeeId, (x, m) => new { x.e, x.d, m })   // 2nd join: + manager
 							  .OrderBy(x => x.d.DepartmentName)
