@@ -80,6 +80,7 @@ class Program
 
 		// ---------------- I. Join (INNER JOIN) ----------------
 
+		// Signature of inner join: outer.Join(inner, outerKeySelector, innerKeySelector, resultSelector)
 		var innerMethod = employees.Join(departments,
 										 e => e.DepartmentId,
 										 d => d.DepartmentId,
