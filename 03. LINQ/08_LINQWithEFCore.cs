@@ -132,6 +132,11 @@ class Program
 
 		Console.WriteLine(string.Join(", ", richQuery.Select(e => e.EmployeeName)));   // o/p: "Karan, Rohit"   (runs again, sees Rohit)
 		Console.WriteLine(string.Join(", ", richList.Select(e => e.EmployeeName)));    // o/p: "Karan"          (old saved result)
+		// Why different outputs?
+		// richQuery is only a recipe ("pick salary > 15 lakh from employees"). It holds no data.
+		// Every time we use it, it goes back to the employees list and checks again. The list now has Rohit, so Rohit shows up.
+		// richList is a copy made by ToList() at line 129, when Rohit did not exist yet.
+		// It is a separate list, so later changes to employees do not touch it. It stays "Karan".
 
 		employees.RemoveAt(employees.Count - 1);   // remove Rohit
 
