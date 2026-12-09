@@ -41,9 +41,11 @@ public class Solution
 // ------------------------------------------------------------------------------
 
 	// Math approach: Number of digits = floor(log10(n)) + 1.
-	// e.g., log10(125) = 2.09..., floor = 2, so digits = 3.   log10(1000) = 3, so digits = 4.
-	// log10 doesn't work on 0 or negative numbers. So handle 0 separately, and take the absolute value first.
-	// Why 'Math.Abs((long)n)' ? -int.MinValue doesn't fit in int, but it fits in long.
+	// Why (int) ? Math.Log10() returns a double, but we want an int. So we cast it to int.
+	// Why Math.Abs() ? Log10() is undefined for negative numbers, so we take the absolute value first. Abs() removes
+	//                  the '-' sign, but doesn't change the number of digits. e.g., -125 -> 125, both have 3 digits.
+	// Why (long)n ? int.MinValue = -2147483648. Math.Abs(-2147483648) = 2147483648, which is out of int range.
+	//               So we cast it to long first.
 	// T.C: O(1)
 	// S.C: O(1)
 	public int CountDigits(int n)
