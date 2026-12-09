@@ -20,8 +20,8 @@ public class Solution
 			bit = n % 10;
 			sum = sum + (int)Math.Round(Math.Pow(bit, noOfDigits));
 			// Math.Pow() takes and returns double, even if we pass ints.
-			// C# won't put a double into an int without a cast, so we cast with (int).
-			// Round first, because a double can come out like 124.9999 and (int) would chop it to 124.
+			// Why math.Round() ? Math.Pow() returns a double, so we round it to nearest integer.
+			//                    However, result remains a double, so we typecast it to int.
 			n = n / 10;
 		}
 
