@@ -25,7 +25,8 @@ public class Solution
 	{
 		char[] arr = str.ToCharArray();
 		Array.Reverse(arr);
-		return new string(arr) == str;
+		string reversed_str = new string(arr);
+		return reversed_str == str;
 	}
 
 // ------------------------------------------------------------------------------
