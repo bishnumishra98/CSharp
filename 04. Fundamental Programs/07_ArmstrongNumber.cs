@@ -15,7 +15,7 @@ public class Solution
 
 		// Armstrong number logic
 		int bit, sum = 0;
-		while (n != 0)   // C# needs a real bool, so 'while(n)' becomes 'while(n != 0)'
+		while (n != 0)
 		{
 			bit = n % 10;
 			sum = sum + (int)Math.Round(Math.Pow(bit, noOfDigits));
