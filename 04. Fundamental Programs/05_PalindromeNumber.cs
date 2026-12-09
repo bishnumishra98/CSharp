@@ -29,7 +29,7 @@ public class Solution
 	// Why 'long rev' ? Reversing a big int can go out of int range, e.g., 2147483647 -> 7463847412.
 	// T.C: O(logn);   base 10, i.e., number of digits
 	// S.C: O(1)
-	public bool IsPalindrome_FullReverse(int x)
+	public bool IsPalindrome(int x)
 	{
 		if (x < 0) return false;
 
@@ -43,34 +43,6 @@ public class Solution
 
 		return rev == original;
 	}
-
-// ------------------------------------------------------------------------------
-
-	// Optimal algorithm: Reverse only HALF of the number.
-	// Problem with brute force: It reverses the whole number, which needs 'long' to avoid overflow.
-	// Solution: A palindrome's second half reversed is equal to its first half. So reverse digits only until the
-	//           reversed part becomes >= the remaining part. Half a number can never overflow.
-	// 1. Return false for negative numbers, and for numbers ending with 0 (except 0 itself), because a number can't
-	//    start with 0. e.g., 10 -> "01" is not a number.
-	// 2. While x > rev: move the last digit of x to rev.
-	// 3. Even number of digits: x == rev.        e.g., 1221: x = 12, rev = 12
-	//    Odd number of digits: x == rev / 10.    e.g., 12321: x = 12, rev = 123. The middle digit (3) doesn't
-	//    matter, so drop it with rev / 10.
-	// T.C: O(logn / 2) = O(logn)
-	// S.C: O(1)
-	public bool IsPalindrome(int x)
-	{
-		if (x < 0 || (x % 10 == 0 && x != 0)) return false;
-
-		int rev = 0;
-		while (x > rev)
-		{
-			rev = rev * 10 + x % 10;
-			x = x / 10;
-		}
-
-		return x == rev || x == rev / 10;
-	}
 }
 
 
@@ -80,7 +52,6 @@ class Program
 	{
 		int x = 121;
 
-		Console.WriteLine(new Solution().IsPalindrome_FullReverse(x));   // o/p: True
-		Console.WriteLine(new Solution().IsPalindrome(x));               // o/p: True
+		Console.WriteLine(new Solution().IsPalindrome(x));   // o/p: True
 	}
 }
