@@ -20,6 +20,8 @@ enum StatusCode { Ok = 200, NotFound = 404, ServerError = 500 }               //
 [Flags]
 enum Permission { None = 0, Read = 1, Write = 2, Execute = 4 }                // powers of 2 (see section 7)
 
+enum PlainPermission { None = 0, Read = 1, Write = 2, Execute = 4 }           // same, but without [Flags]
+
 
 class Program
 {
@@ -74,12 +76,34 @@ class Program
 		Console.WriteLine(name);      // o/p: Friday
 
 
-		// 7. [Flags] enum: Lets ONE variable hold many names together, e.g., a file can be Read AND Write.
-		//    Each name must be a power of 2 (1, 2, 4, 8, ...), so each one uses its own bit:
-		//    Read = 001, Write = 010, Execute = 100
-		//    - Combine with | (bitwise OR):  Read | Write = 011
-		//    - Check with HasFlag()
-		//    (See bitwise operators in 05_Operators.cs.)
+		// 7. [Flags] enum
+		//
+		// ● Problem: A normal enum variable holds only ONE name. e.g., today is Monday OR Tuesday, never both.
+		//   But some things need MANY names at the same time. e.g., a user can have Read AND Write permission.
+		//
+		// ● Idea: Give each name its own bit, so many names can be "switched on" together in one number.
+		//   A "flag" means an on/off switch. Each bit is one flag: 1 = on, 0 = off.
+		//   That's why every value must be a power of 2 (1, 2, 4, 8, 16, ...): each one has exactly one bit on.
+		//      Read    = 1 = 001
+		//      Write   = 2 = 010
+		//      Execute = 4 = 100
+		//      Read | Write = 011 = 3   (both bits on)
+		//   Note: If we used 1, 2, 3, then 3 (011) would mean both "Read | Write" and the 3rd name. Mixed up.
+		//
+		// ● What is [Flags]? Something written in [ ] above a type is called an "attribute". It is a label that gives
+		//   extra information about the code. [Flags] tells C#: "values of this enum can be combined".
+		//
+		// ● What does [Flags] change? Only how the value is PRINTED (ToString).
+		//   - With [Flags]:    Read | Write prints "Read, Write"
+		//   - Without [Flags]: Read | Write prints "3", because no single name equals 3
+		//   It does NOT give the names powers of 2. We must write 1, 2, 4, 8 ourselves.
+		//
+		// ● Working with flags (see bitwise operators in 05_Operators.cs):
+		//   - Add a flag:    value | flag
+		//   - Check a flag:  value.HasFlag(flag)
+		//   - Remove a flag: value & ~flag
+		//
+		// ● Real example in .NET: FileAccess.ReadWrite, which is FileAccess.Read | FileAccess.Write.
 		Permission myAccess = Permission.Read | Permission.Write;
 		Console.WriteLine(myAccess);                                 // o/p: Read, Write
 		Console.WriteLine(myAccess.HasFlag(Permission.Write));       // o/p: True
@@ -87,5 +111,10 @@ class Program
 
 		myAccess = myAccess & ~Permission.Write;                     // remove Write:  011 & 101 = 001
 		Console.WriteLine(myAccess);                                 // o/p: Read
+
+		//    Same values, but WITHOUT [Flags]: the combination still works, it only prints as a number.
+		PlainPermission plain = PlainPermission.Read | PlainPermission.Write;
+		Console.WriteLine(plain);                                    // o/p: 3
+		Console.WriteLine(plain.HasFlag(PlainPermission.Write));     // o/p: True
 	}
 }
