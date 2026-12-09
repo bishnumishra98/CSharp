@@ -30,7 +30,6 @@ public class Solution
 	}
 }
 
-// LeetCode does this part for us. To run it on our PC, we write it ourselves.
 class Program
 {
 	static void Main()
