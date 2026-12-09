@@ -35,6 +35,7 @@ public class Solution
 	// Why ? Factors always come in pairs: if n = a * b, then one of a or b is <= sqrt(n).
 	// e.g., n = 36: (1, 36), (2, 18), (3, 12), (4, 9), (6, 6). After 6 (= sqrt(36)), the pairs just repeat in reverse.
 	// So if no number from 2 to sqrt(n) divides n, nothing bigger will either.
+	// In order words, the biggest number that can divide n is sqrt(n). So we only need to check up to sqrt(n).
 	// Loop condition: We want i <= sqrt(n), i.e., i * i <= n. But i * i can go out of int range for big n.
 	//                 So write it as 'i <= n / i', which means the same thing and never overflows.
 	// T.C: O(sqrt(n))
