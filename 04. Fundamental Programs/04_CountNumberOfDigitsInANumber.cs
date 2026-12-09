@@ -41,7 +41,8 @@ public class Solution
 // ------------------------------------------------------------------------------
 
 	// Math approach: Number of digits = floor(log10(n)) + 1.
-	// Why (int) ? Math.Log10() returns a double, but we want an int. So we cast it to int.
+	// Why (int) ? Math.Log10() takes and returns double, even if we pass int. But we want return type to be an int.
+	//             So we cast it to int.
 	// Why Math.Abs() ? Log10() is undefined for negative numbers, so we take the absolute value first. Abs() removes
 	//                  the '-' sign, but doesn't change the number of digits. e.g., -125 -> 125, both have 3 digits.
 	// Why (long)n ? int.MinValue = -2147483648. Math.Abs(-2147483648) = 2147483648, which is out of int range.
