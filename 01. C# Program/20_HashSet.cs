@@ -1,7 +1,7 @@
 // ● HashSet: A HashSet is a collection of UNIQUE items (no duplicates), with no fixed order. It is used to quickly check
 //            "is this item present or not ?" and to remove duplicates. Like Dictionary, but it keeps only keys, no values.
 //            HashSet<T> is in the System.Collections.Generic namespace.
-//            (Hashing works the same way as in Dictionary; see '18_Dictionary.cs'.)
+//            (Hashing works the same way as in Dictionary; see '19_Dictionary.cs'.)
 
 // ● C++ vs C# names:
 //   C++ unordered_set   ->  C# HashSet<T>     (hash table, no order)
