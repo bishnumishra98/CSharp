@@ -98,7 +98,7 @@ int[] nums = { 3, 1, 4, 1, 5, 9 };
 HashSet<int> seen = new HashSet<int>();
 foreach (int x in nums)
 {
-	if (!seen.Add(x))   // Add() returns false, so x was already seen
+	if (!seen.Add(x))
 	{
 		Console.WriteLine("First duplicate: " + x);   // o/p: "First duplicate: 1"
 		break;
