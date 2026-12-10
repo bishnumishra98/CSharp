@@ -135,5 +135,10 @@ Console.WriteLine("Min: " + ss.Min + ", Max: " + ss.Max);          // o/p: "Min:
 Console.WriteLine(string.Join(", ", ss.Reverse()));                // o/p: "50, 40, 30, 20, 10"
 Console.WriteLine(string.Join(", ", ss.GetViewBetween(20, 40)));   // o/p: "20, 30, 40"
 
+// Custom order using a comparer: x.CompareTo(y) -> ascending, y.CompareTo(x) -> descending.
+// Note: SortedSet is already ascending by default, so the ascending comparer is optional (written here only for understanding).
+SortedSet<int> asc = new SortedSet<int>(arr, Comparer<int>.Create((x, y) => x.CompareTo(y)));
+Console.WriteLine(string.Join(", ", asc));    // o/p: "10, 20, 30, 40, 50"
+
 SortedSet<int> desc = new SortedSet<int>(arr, Comparer<int>.Create((x, y) => y.CompareTo(x)));
 Console.WriteLine(string.Join(", ", desc));   // o/p: "50, 40, 30, 20, 10"
