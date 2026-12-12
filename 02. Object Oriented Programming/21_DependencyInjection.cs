@@ -10,7 +10,7 @@
 //   I.   Car is stuck with PetrolEngine forever. It can't use a DieselEngine or an ElectricEngine,
 //        without changing the Car class code.
 //   II.  Hard to test: We can't give Car a fake (test) engine while testing.
-//   III. It breaks the Dependency Inversion Principle (D in SOLID, see 21_SOLIDPrinciples.cs):
+//   III. It breaks the Dependency Inversion Principle (D in SOLID, see 22_SOLIDPrinciples.cs):
 //        "Classes should depend on interfaces, not on fixed classes."
 
 // ● Dependency Injection (DI): An object gets the things it needs (dependencies) from outside,

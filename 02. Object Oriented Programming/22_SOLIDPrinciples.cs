@@ -157,7 +157,7 @@ class Robot : IWorkable
 
 // ----------------------------------------------------------------------------------------------------------------------------------
 // 5. D - Dependency Inversion Principle: Big (high-level) classes should depend on interfaces, not on fixed classes.
-//                                        (Dependency Injection in 20_DependencyInjection.cs is how we do this.)
+//                                        (Dependency Injection in 21_DependencyInjection.cs is how we do this.)
 // ----------------------------------------------------------------------------------------------------------------------------------
 
 // Bad: Switch is stuck with LightBulb. It can't switch on a Fan without changing the Switch class.

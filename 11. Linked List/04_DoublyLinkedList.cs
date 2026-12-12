@@ -7,7 +7,7 @@
 // ● Good: Delete a node in O(1) if we already have it (its prev is known, no need to walk to it).
 //         Walk backward from the tail.
 // ● Cost: One extra reference per node, and every insert/delete must update BOTH prev and next links.
-// ● C#'s built-in LinkedList<T> is a doubly linked list. The LRU Cache ('24_LRUCache.cs') is built on this idea.
+// ● C#'s built-in LinkedList<T> is a doubly linked list. The LRU Cache ('27_LRUCache.cs') is built on this idea.
 
 // Example:
 // Input: empty list. Insert 2 at head, 4 at head, 6 at tail, 8 at position 3. Then delete position 2.

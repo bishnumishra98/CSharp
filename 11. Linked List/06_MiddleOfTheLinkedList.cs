@@ -49,7 +49,7 @@ public class Solution
 	// e.g., 1 2 3 4 5:  (slow, fast) = (1, 1) -> (2, 3) -> (3, 5). fast.next is null, stop. Middle = 3.
 	//       1 2 3 4 5 6: (1, 1) -> (2, 3) -> (3, 5) -> (4, null). Stop. Middle = 4 (the second middle).
 	// (To get the FIRST middle in an even list, loop while (fast.next != null && fast.next.next != null) instead.
-	//  That version is used in '15_PalindromeLinkedList.cs' and '19_SortList.cs'.)
+	//  That version is used in '15_PalindromeLinkedList.cs' and '20_SortList.cs'.)
 	// T.C: O(n/2) = O(n)
 	// S.C: O(1)
 	public ListNode MiddleNode(ListNode head)

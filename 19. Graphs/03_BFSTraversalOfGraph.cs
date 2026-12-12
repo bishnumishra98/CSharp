@@ -30,7 +30,7 @@ public class Solution
 	//                  for an undirected graph)
 	// S.C: O(n);   visited array + queue
 	// Note: This only reaches the nodes connected to node 0. To cover a graph with several separate parts, run the same
-	//       BFS from every node that is still not visited (see '05_NumberOfProvinces.cs').
+	//       BFS from every node that is still not visited (see '06_NumberOfProvinces.cs').
 	public List<int> BfsOfGraph(int n, List<List<int>> adj)
 	{
 		bool[] visited = new bool[n];
